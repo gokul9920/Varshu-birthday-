@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(to bottom, #ffd1dc, #ff9eb5);
+  text-align:center;
+  font-family:'Poppins', sans-serif;
+  overflow-x:hidden;
+  color:#000;
+}
+
+/* Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:18px;
+  animation: float 6s linear infinite;
+  color:#ff2e88;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-900px);opacity:0;}
+}
+
+/* Hero Section */
+.hero{
+  padding-top:120px;
+  padding-bottom:120px;
+}
+
+h1{
+  font-family:'Great Vibes', cursive;
+  font-size:48px;
+  color:#a80050;
+  margin:0;
+}
+
+.subtitle{
+  margin-top:15px;
+  font-size:16px;
+  color:#6b0033;
+  padding:0 20px;
+}
+
+button{
+  margin-top:25px;
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4e8a;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px #ff4e8a, 0 0 50px #ff79b0;
+}
+
+/* Hidden Section */
+.section{
+  display:none;
+  padding:50px 20px;
+}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  max-width:600px;
+  margin:auto;
+}
+
+.photo-box{
+  position:relative;
+}
+
+.photo-box img{
+  width:100%;
+  border-radius:15px;
+}
+
+.quote{
+  position:absolute;
+  bottom:10px;
+  left:0;
+  width:100%;
+  color:white;
+  padding:8px;
+  font-size:14px;
+  text-align:center;
+  font-weight:600;
+  opacity:0;
+  transform:translateY(15px);
+  transition:0.4s ease;
+}
+
+.photo-box:hover .quote{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Message Card */
+.card{
+  margin-top:30px;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.card h2{
+  font-family:'Great Vibes', cursive;
+  font-size:32px;
+  color:#b30059;
+}
+
+.card p{
+  color:#444;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>Happy Birthday My Love ♥️...✨</h1>
+  <div class="subtitle">
+    Today is all about celebrating you and the joy you bring into my life.
+  </div>
+
+  <button id="startBtn">Start the Celebration 🎉</button>
+</div>
+
+<!-- Yes / No Section -->
+<div class="section" id="confirmSection" style="display:none; text-align:center;">
+  <h2>Are you ready to be mine… always?</h2>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<!-- Hidden Gallery + Card -->
+<div class="section" id="next" style="display:none;">
+  <div class="gallery">
+
+    <div class="photo-box">
+      <img src="1.jpg">
+      <div class="quote">← Us ❤️</div>
+    </div>
+
+    <div class="photo-box">
+      <img src="2.jpg">
+      <div class="quote">→ The Day I Fell More 💞</div>
+    </div>
+
+    <div class="photo-box">
+      <img src="3.jpg">
+      <div class="quote">← My Favourite Smile 😊</div>
+    </div>
+
+    <div class="photo-box">
+      <img src="4.jpg">
+      <div class="quote">→ Forever With You 💍</div>
+    </div>
+
+    <div class="photo-box">
+      <img src="5.jpg">
+      <div class="quote">← My Happy Place ✨</div>
+    </div>
+
+    <div class="photo-box">
+      <img src="6.jpg">
+      <div class="quote">→ Endless Love ♾️</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h2>A Special Message for You 💌</h2>
+    <p>
+      From the moment you came into my life, everything changed beautifully.
+      Your smile brightens my darkest days, and your love completes my world.
+    </p>
+
+    <p>
+      Happy Birthday ma♥️  
+      Today is special because you were born… and my life became special because of you.  
+      I don’t know what’s going on in your mind right now…  
+      But I just hope your heart feels peaceful and happy 😌  
+      No matter what happens between us, my love for you is always real.  
+      If I’ve made mistakes, forgive me… I never meant to hurt you.  
+      Just smile once for me today 😊  
+      That’s all I need.  
+      I love you endlessly ❤️
+    </p>
+  </div>
+</div>
+
+<script>
+// Start → show Yes/No
+document.getElementById("startBtn").onclick = function() {
+  document.getElementById("confirmSection").style.display = "block";
+  document.getElementById("startBtn").style.display = "none";
+};
+
+// Yes → show gallery + card + scroll
+document.getElementById("yesBtn").onclick = function() {
+  document.getElementById("next").style.display = "block";
+  document.getElementById("confirmSection").style.display = "none";
+  document.getElementById("next").scrollIntoView({behavior:'smooth'});
+};
+
+// No → just hide confirm, do NOT scroll/move
+document.getElementById("noBtn").onclick = function() {
+  document.getElementById("confirmSection").style.display = "none";
+  document.getElementById("startBtn").style.display = "block"; // optional show again
+};
+
+// Floating Hearts
+setInterval(function(){
+  var heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(function(){
+    heart.remove();
+  },6000);
+},500);
+</script>
+
+</body>
+</html>
